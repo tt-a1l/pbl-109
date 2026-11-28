@@ -1,4 +1,5 @@
-
+CREATE DATABASE penggunaanbarangkembali;
+USE penggunaanbarangkembali;
 CREATE TABLE `tbl_admin` (
     `id_admin` INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `email` VARCHAR(200) NOT NULL,
@@ -31,5 +32,3 @@ CREATE TABLE `tbl_users` (
 );
 
 INSERT INTO `tbl_users` (`id_user`, `namalengkap`, `email`, `password`, `ulangipassword`, `nohp`, `foto`)
-VALUES (1, 'USER', 'user@gmail.com', '123', '123', '081234567890', ''),
-       (2, 'INA', 'ina@gmail.com', '123', '123', '081234567891', '');
