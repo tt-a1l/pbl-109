@@ -47,7 +47,7 @@ layout_open('Dashboard Admin', 'admin', 'dashboard');
 
 <div class="quick-links">
     <a href="admin_barang.php" class="quick"><span class="stat-ico"><?= icon('box', 22) ?></span><div><b>Kelola Barang</b><span>Cari, ubah status, atau hapus barang</span></div></a>
-    <a href="data_pengguna.php" class="quick"><span class="stat-ico"><?= icon('users', 22) ?></span><div><b>Data Pengguna</b><span>Lihat akun yang terdaftar</span></div></a>
+    <a href="data_pengguna.php" class="quick"><span class="stat-ico"><?= icon('users', 22) ?></span><div><b>Data Civitas</b><span>Lihat akun yang terdaftar</span></div></a>
 </div>
 
 <div class="admin-grid">

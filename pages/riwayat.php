@@ -15,7 +15,8 @@ layout_open('Riwayat Pengajuan', 'user', 'riwayat');
 </div>
 
 <div class="alert alert-info"><?= icon('info', 18) ?>
-    <span>Riwayat ini tersimpan di browser perangkat ini. Perbarui statusnya setelah pemilik merespons lewat WhatsApp.</span>
+    <span>Riwayat ini tersimpan di browser perangkat ini. Perbarui statusnya setelah pemilik merespons lewat
+        WhatsApp.</span>
 </div>
 
 <div class="stat-row" id="ringkasan"></div>
