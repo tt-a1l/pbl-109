@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $id_barang = (int) ($_POST['id_barang'] ?? 0);
-$status    = $_POST['status'] ?? '';
+$status = $_POST['status'] ?? '';
 
 if ($id_barang <= 0 || !in_array($status, ['Tersedia', 'Tidak Tersedia'], true)) {
     header("Location: $kembali?error=invalid");

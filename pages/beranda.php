@@ -100,7 +100,7 @@ layout_open('Beranda', 'user', 'beranda');
             <span class="eyebrow"><?= icon('leaf', 16) ?> Berbagi Barang Layak Pakai · Polibatam</span>
             <h1>Barang yang tak terpakai bisa jadi <em>berguna</em> bagi temanmu.</h1>
             <p class="lead">Temukan buku, alat tulis, elektronik, dan perabot layak pakai dari sesama civitas kampus,
-                lalu ajukan penggunaannya. Gratis, tanpa jual-beli.</p>
+                lalu hubungi pemiliknya. Gratis, tanpa jual-beli.</p>
 
             <form class="search-bar" action="beranda.php#katalog" method="GET" role="search">
                 <?= icon('search', 20) ?>
@@ -120,7 +120,7 @@ layout_open('Beranda', 'user', 'beranda');
             <div class="stat-glass"><strong><?= $total_pemilik ?></strong><span>Pemberi barang</span></div>
             <div class="stat-glass wide">
                 <?= icon('shield', 30) ?>
-                <span>Semua barang <b style="color:#fff">gratis diajukan</b>. Tidak ada harga, tidak ada
+                <span>Semua barang <b style="color:#fff">gratis</b>. Tidak ada harga, tidak ada
                     pembayaran.</span>
             </div>
         </div>
@@ -134,7 +134,7 @@ layout_open('Beranda', 'user', 'beranda');
         <div><b>Temukan barang</b><span>Cari berdasarkan kategori dan kondisi.</span></div>
     </div>
     <div class="step"><span class="step-no">2</span>
-        <div><b>Ajukan penggunaan</b><span>Sampaikan keperluanmu ke pemilik barang.</span></div>
+        <div><b>Hubungi pemilik</b><span>Gunakan kontak pemilik di halaman detail barang.</span></div>
     </div>
     <div class="step"><span class="step-no">3</span>
         <div><b>Ambil &amp; gunakan</b><span>Sepakati waktu, lalu manfaatkan barangnya.</span></div>

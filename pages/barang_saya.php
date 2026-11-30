@@ -20,7 +20,8 @@ $daftar = [];
 $n_tersedia = 0;
 while ($r = mysqli_fetch_assoc($query_barang)) {
     $daftar[] = $r;
-    if ($r['statusbarang'] === 'Tersedia') $n_tersedia++;
+    if ($r['statusbarang'] === 'Tersedia')
+        $n_tersedia++;
 }
 $total = count($daftar);
 
@@ -44,24 +45,35 @@ layout_open('Barang Saya', 'user', 'barang');
 <?php endif; ?>
 
 <div class="stat-row">
-    <div class="stat-card"><span class="stat-ico"><?= icon('box', 22) ?></span><div><strong><?= $total ?></strong><span>Total barang</span></div></div>
-    <div class="stat-card"><span class="stat-ico"><?= icon('check', 22) ?></span><div><strong><?= $n_tersedia ?></strong><span>Tersedia</span></div></div>
-    <div class="stat-card"><span class="stat-ico grey"><?= icon('clock', 22) ?></span><div><strong><?= $total - $n_tersedia ?></strong><span>Tidak tersedia</span></div></div>
+    <div class="stat-card"><span class="stat-ico"><?= icon('box', 22) ?></span>
+        <div><strong><?= $total ?></strong><span>Total barang</span></div>
+    </div>
+    <div class="stat-card"><span class="stat-ico"><?= icon('check', 22) ?></span>
+        <div><strong><?= $n_tersedia ?></strong><span>Tersedia</span></div>
+    </div>
+    <div class="stat-card"><span class="stat-ico grey"><?= icon('clock', 22) ?></span>
+        <div><strong><?= $total - $n_tersedia ?></strong><span>Tidak tersedia</span></div>
+    </div>
 </div>
 
 <?php if ($total > 0): ?>
     <div class="row-list">
-        <?php foreach ($daftar as $barang): $foto = url_foto($barang['foto']); $tersedia = $barang['statusbarang'] === 'Tersedia'; ?>
+        <?php foreach ($daftar as $barang):
+            $foto = url_foto($barang['foto']);
+            $tersedia = $barang['statusbarang'] === 'Tersedia'; ?>
             <article class="row-card">
                 <a class="row-thumb" href="detail_barang.php?id=<?= (int) $barang['id_barang'] ?>">
-                    <?php if ($foto): ?><img src="<?= e($foto) ?>" alt="<?= e($barang['namabarang']) ?>"><?php else: ?><?= icon('image', 30) ?><?php endif; ?>
+                    <?php if ($foto): ?><img src="<?= e($foto) ?>"
+                            alt="<?= e($barang['namabarang']) ?>"><?php else: ?><?= icon('image', 30) ?><?php endif; ?>
                 </a>
 
                 <div class="row-info">
-                    <h3><a href="detail_barang.php?id=<?= (int) $barang['id_barang'] ?>"><?= e($barang['namabarang']) ?></a></h3>
+                    <h3><a href="detail_barang.php?id=<?= (int) $barang['id_barang'] ?>"><?= e($barang['namabarang']) ?></a>
+                    </h3>
                     <div class="row-meta">
-                        <span class="badge <?= kelas_status($barang['statusbarang']) ?>"><i class="dot"></i><?= e($barang['statusbarang']) ?></span>
-                        <span><?= icon(ikon_kategori($barang['kategori']), 14) ?> <?= e($barang['kategori']) ?></span>
+                        <span class="badge <?= kelas_status($barang['statusbarang']) ?>"><i
+                                class="dot"></i><?= e($barang['statusbarang']) ?></span>
+                        <span><?= icon(ikon_kategori($barang['kategori']), 14) ?>         <?= e($barang['kategori']) ?></span>
                         <span>· Kondisi <?= e($barang['kondisibarang']) ?></span>
                     </div>
                 </div>
@@ -72,11 +84,13 @@ layout_open('Barang Saya', 'user', 'barang');
                         <input type="hidden" name="status" value="<?= $tersedia ? 'Tidak Tersedia' : 'Tersedia' ?>">
                         <input type="hidden" name="kembali" value="barang_saya.php">
                         <button type="submit" class="btn btn-sm btn-block <?= $tersedia ? 'btn-outline' : 'btn-green' ?>">
-                            <?= icon('refresh', 15) ?> <?= $tersedia ? 'Tandai tidak tersedia' : 'Tandai tersedia' ?>
+                            <?= icon('refresh', 15) ?>         <?= $tersedia ? 'Tandai tidak tersedia' : 'Tandai tersedia' ?>
                         </button>
                     </form>
-                    <a href="edit_barang.php?id=<?= (int) $barang['id_barang'] ?>" class="btn btn-sm btn-outline"><?= icon('pen', 15) ?> Edit</a>
-                    <form action="hapus_barang.php" method="POST" data-confirm="Yakin ingin menghapus barang ini? Tindakan ini tidak bisa dibatalkan.">
+                    <a href="edit_barang.php?id=<?= (int) $barang['id_barang'] ?>"
+                        class="btn btn-sm btn-outline"><?= icon('pen', 15) ?> Edit</a>
+                    <form action="hapus_barang.php" method="POST"
+                        data-confirm="Yakin ingin menghapus barang ini? Tindakan ini tidak bisa dibatalkan.">
                         <input type="hidden" name="id_barang" value="<?= (int) $barang['id_barang'] ?>">
                         <button type="submit" class="btn btn-sm btn-danger btn-block"><?= icon('trash', 15) ?> Hapus</button>
                     </form>

@@ -21,11 +21,17 @@ if (!$user) {
 $pemilik = $user['namalengkap'];
 
 $kategori_valid = [
-    'Buku', 'Alat Tulis', 'Elektronik', 'Furniture', 'Lainnya'
+    'Buku',
+    'Alat Tulis',
+    'Elektronik',
+    'Furniture',
+    'Lainnya'
 ];
 
 $kondisi_valid = [
-    'Sangat Baik', 'Baik', 'Layak Pakai'
+    'Sangat Baik',
+    'Baik',
+    'Layak Pakai'
 ];
 
 $folder = __DIR__ . '/../assets/barang/';
@@ -33,7 +39,9 @@ $folder = __DIR__ . '/../assets/barang/';
 // proses simpan perubahan
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_barang = filter_input(
-        INPUT_POST, 'id_barang', FILTER_VALIDATE_INT
+        INPUT_POST,
+        'id_barang',
+        FILTER_VALIDATE_INT
     );
 
     $namabarang = trim($_POST['namabarang'] ?? '');
@@ -93,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $ekstensi_valid = [
             'image/jpeg' => 'jpg',
-            'image/png'  => 'png',
+            'image/png' => 'png',
             'image/webp' => 'webp'
         ];
 
@@ -204,7 +212,8 @@ if (!$barang) {
 
         <div class="form-group">
             <label for="namabarang">Nama Barang</label>
-            <input type="text" id="namabarang" name="namabarang" value="<?= htmlspecialchars($barang['namabarang']) ?>" required>
+            <input type="text" id="namabarang" name="namabarang" value="<?= htmlspecialchars($barang['namabarang']) ?>"
+                required>
         </div>
 
         <div class="form-row">
@@ -229,13 +238,15 @@ if (!$barang) {
 
         <div class="form-group">
             <label for="deskripsi">Deskripsi Barang</label>
-            <textarea id="deskripsi" name="deskripsi" rows="5" required><?= htmlspecialchars($barang['deskripsi']) ?></textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="5"
+                required><?= htmlspecialchars($barang['deskripsi']) ?></textarea>
         </div>
 
         <div class="form-group">
             <span class="form-label">Foto Saat Ini</span>
             <?php if (!empty($barang['foto'])): ?>
-                <img src="../assets/barang/<?= rawurlencode(basename($barang['foto'])) ?>" alt="Foto barang saat ini" class="foto-current">
+                <img src="../assets/barang/<?= rawurlencode(basename($barang['foto'])) ?>" alt="Foto barang saat ini"
+                    class="foto-current">
             <?php else: ?>
                 <div class="alert alert-warning"><?= icon('image', 18) ?>Belum ada foto barang.</div>
             <?php endif; ?>
@@ -243,7 +254,8 @@ if (!$barang) {
 
         <div class="form-group">
             <label for="foto_barang">Ganti Foto <span class="opt">(opsional)</span></label>
-            <input type="file" id="foto_barang" name="foto_barang" accept="image/jpeg,image/png,image/webp" data-preview="foto-preview">
+            <input type="file" id="foto_barang" name="foto_barang" accept="image/jpeg,image/png,image/webp"
+                data-preview="foto-preview">
             <p class="form-hint">JPG, PNG, atau WEBP. Maks. 15 MB. Kosongkan jika tidak ingin mengganti.</p>
             <div class="photo-preview"><img id="foto-preview" src="" alt="Pratinjau foto baru"></div>
         </div>

@@ -50,7 +50,8 @@ layout_open('Profil', 'user', 'profil', 'narrow');
     <div class="alert alert-success"><?= icon('check', 18) ?>Profil berhasil diperbarui.</div>
 <?php elseif (isset($_GET['error'])): ?>
     <div class="alert alert-error">
-        <?= icon('info', 18) ?>    <?= e($pesan_error[$_GET['error']] ?? 'Terjadi kesalahan. Silakan coba lagi.') ?></div>
+        <?= icon('info', 18) ?>     <?= e($pesan_error[$_GET['error']] ?? 'Terjadi kesalahan. Silakan coba lagi.') ?>
+    </div>
 <?php endif; ?>
 
 <div class="profile-hero"></div>

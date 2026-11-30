@@ -157,7 +157,7 @@ function kartu_barang(array $b, string $namaLogin = ''): string
             <h3><?= e($b['namabarang']) ?></h3>
             <p class="item-desc"><?= e($ringkas !== '' ? $ringkas : 'Tidak ada deskripsi.') ?></p>
             <a class="btn btn-amber btn-block" href="detail_barang.php?id=<?= (int) $b['id_barang'] ?>">
-                <?= $tersedia ? 'Lihat &amp; Ajukan' : 'Lihat Detail' ?> <?= icon('arrow', 16) ?>
+                Lihat Detail <?= icon('arrow', 16) ?>
             </a>
         </div>
     </article>

@@ -6,7 +6,7 @@ $database = "penggunaanbarangkembali";
 
 $koneksi = mysqli_connect($host, $user, $password, $database);
 
-if($koneksi) {
+if ($koneksi) {
     echo '';
 }
 ?>

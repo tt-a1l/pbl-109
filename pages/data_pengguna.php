@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../config/koneksi.php';
 require_once __DIR__ . '/../admin/cek_login.php';
@@ -32,20 +31,34 @@ $current = basename($_SERVER['PHP_SELF']);
 
 <div class="table-wrap">
     <table class="tbl">
-        <thead><tr><th>No.</th><th>Nama Lengkap</th><th>Email</th><th>No. HP</th></tr></thead>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Nama Lengkap</th>
+                <th>Email</th>
+                <th>No. HP</th>
+            </tr>
+        </thead>
         <tbody>
-        <?php if ($total > 0): $no = 1; ?>
-            <?php while ($p = mysqli_fetch_assoc($query)): ?>
+            <?php if ($total > 0):
+                $no = 1; ?>
+                <?php while ($p = mysqli_fetch_assoc($query)): ?>
+                    <tr>
+                        <td><?= $no++ ?></td>
+                        <td>
+                            <div class="cell-item" style="min-width:0"><span
+                                    class="avatar avatar-sm"><?= e(inisial($p['namalengkap'] ?? '')) ?></span><b><?= e($p['namalengkap'] ?? '') ?></b>
+                            </div>
+                        </td>
+                        <td><?= e($p['email'] ?? '') ?></td>
+                        <td><?= e($p['nohp'] ?? '-') ?></td>
+                    </tr>
+                <?php endwhile; ?>
+            <?php else: ?>
                 <tr>
-                    <td><?= $no++ ?></td>
-                    <td><div class="cell-item" style="min-width:0"><span class="avatar avatar-sm"><?= e(inisial($p['namalengkap'] ?? '')) ?></span><b><?= e($p['namalengkap'] ?? '') ?></b></div></td>
-                    <td><?= e($p['email'] ?? '') ?></td>
-                    <td><?= e($p['nohp'] ?? '-') ?></td>
+                    <td colspan="4" style="text-align:center;padding:28px;color:var(--muted)">Belum ada data pengguna.</td>
                 </tr>
-            <?php endwhile; ?>
-        <?php else: ?>
-            <tr><td colspan="4" style="text-align:center;padding:28px;color:var(--muted)">Belum ada data pengguna.</td></tr>
-        <?php endif; ?>
+            <?php endif; ?>
         </tbody>
     </table>
 </div>

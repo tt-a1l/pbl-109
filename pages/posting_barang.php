@@ -10,7 +10,8 @@ layout_open('Bagikan Barang', 'user', 'barang', 'narrow');
 
 <div class="form-card">
     <h1>Bagikan Barang</h1>
-    <p class="sub">Isi informasi barang layak pakai yang ingin kamu bagikan. Barang akan langsung tampil di katalog dengan status <b>Tersedia</b>.</p>
+    <p class="sub">Isi informasi barang layak pakai yang ingin kamu bagikan. Barang akan langsung tampil di katalog
+        dengan status <b>Tersedia</b>.</p>
 
     <form action="proses_posting.php" method="POST" enctype="multipart/form-data">
 
@@ -26,7 +27,8 @@ layout_open('Bagikan Barang', 'user', 'barang', 'narrow');
                 <label for="kategori">Kategori</label>
                 <select id="kategori" name="kategori" required>
                     <option value="">Pilih kategori</option>
-                    <?php foreach (KATEGORI_BARANG as $k): ?><option value="<?= e($k) ?>"><?= e($k) ?></option><?php endforeach; ?>
+                    <?php foreach (KATEGORI_BARANG as $k): ?>
+                        <option value="<?= e($k) ?>"><?= e($k) ?></option><?php endforeach; ?>
                 </select>
             </div>
 
@@ -34,13 +36,15 @@ layout_open('Bagikan Barang', 'user', 'barang', 'narrow');
                 <label for="kondisibarang">Kondisi Barang</label>
                 <select id="kondisibarang" name="kondisibarang" required>
                     <option value="">Pilih kondisi</option>
-                    <?php foreach (KONDISI_BARANG as $k): ?><option value="<?= e($k) ?>"><?= e($k) ?></option><?php endforeach; ?>
+                    <?php foreach (KONDISI_BARANG as $k): ?>
+                        <option value="<?= e($k) ?>"><?= e($k) ?></option><?php endforeach; ?>
                 </select>
             </div>
         </div>
 
         <div class="alert alert-info" style="margin-top:-4px"><?= icon('info', 18) ?>
-            <span><b>Sangat Baik</b>: hampir seperti baru · <b>Baik</b>: berfungsi penuh, sedikit tanda pemakaian · <b>Layak Pakai</b>: masih berfungsi, tanda pemakaian terlihat.</span>
+            <span><b>Sangat Baik</b>: hampir seperti baru · <b>Baik</b>: berfungsi penuh, sedikit tanda pemakaian ·
+                <b>Layak Pakai</b>: masih berfungsi, tanda pemakaian terlihat.</span>
         </div>
 
         <div class="form-group">

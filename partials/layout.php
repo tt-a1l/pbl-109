@@ -39,7 +39,6 @@ function layout_open(string $judul, string $tipe = 'user', string $aktif = '', s
     } else {
         $menu = [
             'beranda' => ['beranda.php', 'Beranda', 'home'],
-            'riwayat' => ['riwayat.php', 'Riwayat Pengajuan', 'clock'],
             'barang'  => ['barang_saya.php', 'Barang Saya', 'box'],
             'profil'  => ['profil.php', 'Profil', 'user'],
         ];

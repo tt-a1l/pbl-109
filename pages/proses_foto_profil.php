@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../auth/cek_login.php';
 require_once __DIR__ . '/../config/koneksi.php';
@@ -52,7 +51,7 @@ if (isset($_FILES['foto']) && $_FILES['foto']['error'] !== UPLOAD_ERR_NO_FILE) {
 
     $tipe_diizinkan = [
         'image/jpeg' => 'jpg',
-        'image/png'  => 'png',
+        'image/png' => 'png',
         'image/webp' => 'webp'
     ];
 
